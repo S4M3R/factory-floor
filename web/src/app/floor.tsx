@@ -134,7 +134,7 @@ export default function Floor() {
         const task = query.get("task") ?? query.get("review");
         if (task) setReview(task);
         const previous = guest
-          ? sessionStorage.getItem("guest-active")
+          ? (sessionStorage.getItem("guest-active") ?? "editing")
           : localStorage.getItem("factory-floor");
         if (previous && factories.some((f) => f.id === previous))
           setActive(previous);
@@ -802,7 +802,21 @@ function Editor({
             <button className="create-cut" onClick={() => runVisitor({})}>
               + Create video
             </button>
-            <button onClick={() => viewLibrary(true)}>
+            <button className="open-cuts" onClick={() => viewLibrary(true)}>
+              {f.id === "editing" && (
+                <span className="cut-arrow" aria-hidden="true">
+                  Watch the finished reel
+                  <svg width="62" height="45" viewBox="0 0 62 45" fill="none">
+                    <path
+                      d="M3 4 C41 -2 58 11 55 39 M45 29 Q52 36 55 41 L61 27"
+                      stroke="currentColor"
+                      strokeWidth="2.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </span>
+              )}
               Videos · {report.tasks.filter((t) => t.video).length}
             </button>
             <form action="/" method="get" style={{ display: "inline" }}>

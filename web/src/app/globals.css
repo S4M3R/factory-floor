@@ -1900,3 +1900,21 @@ i.connected,
 .guest-access .create-cut {background:var(--orange);color:#061e40;padding:7px 10px;font-weight:600;border-radius:5px}
 .guest-access form button {color:var(--soft)}
 @media(max-width:980px){.guest-access{bottom:86px;right:8px;gap:7px;flex-wrap:wrap;max-width:94vw}}
+.guest-access .open-cuts { position: relative; font-weight: 600; }
+.guest-access .cut-arrow {
+  display: block;
+  position: absolute;
+  bottom: calc(100% + 55px);
+  right: 50%;
+  margin: 0;
+  white-space: nowrap;
+  color: #ffcb74;
+  font: 600 24px/1.1 Caveat, cursive;
+  transform: rotate(-5deg);
+  text-shadow: 0 2px 4px #082d60;
+}
+.cut-arrow svg { position: absolute; right: -8px; top: calc(100% + 4px); }
+@media(max-width: 560px) {
+  .guest-access .cut-arrow {font-size: 19px; right: 15%;}
+  .guest-access form button {font-size: 10px;}
+}
