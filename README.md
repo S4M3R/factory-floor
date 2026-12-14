@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://sleigh-the-backlog.vercel.app/demo">Open the canvas</a>　 ·　 <a href="https://youtu.be/a8uPzYBxGqk">Watch the 2:58 demo</a>　 ·　 <a href="web/README.md">Set up a factory</a></strong>
+  <strong><a href="https://sleigh-the-backlog.vercel.app/demo">Open the canvas</a>　 ·　 <a href="https://youtu.be/RQet3hF6vXc">Watch the demo</a>　 ·　 <a href="web/README.md">Set up a factory</a></strong>
 </p>
 
 # Factory Floor
@@ -68,4 +68,4 @@ For live execution, follow the [deployment guide](web/README.md). Bring your own
 
 Built by [Agustin Suarez](https://github.com/S4M3R) for [Sleigh the Backlog](assets/hackathon.md) · Factory × Vercel · San Francisco
 
-**Judging shortcuts**　[Best use of Vercel Board · 0:35](https://youtu.be/a8uPzYBxGqk?t=35)　·　[Best use of Factory Primitives · 1:00](https://youtu.be/a8uPzYBxGqk?t=60)　·　[Run an agent · 1:58](https://youtu.be/a8uPzYBxGqk?t=118)
+**Judging shortcuts**　[Best use of Vercel Board · 0:35](https://youtu.be/RQet3hF6vXc?t=35)　·　[Best use of Factory Primitives · 1:00](https://youtu.be/RQet3hF6vXc?t=60)　·　[Run an agent · 1:58](https://youtu.be/RQet3hF6vXc?t=118)

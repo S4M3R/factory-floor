@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, X } from "lucide-react";
 
-const demoVideoId = "a8uPzYBxGqk";
+const demoVideoId = "RQet3hF6vXc";
 
 const stages = [
   [
@@ -34,7 +34,7 @@ const stages = [
   [
     "Review",
     "42 seconds · 1080 × 1920",
-    "The finished H.264 video arrived in the review queue. We checked the MP4 through the factory player and verified its video and audio tracks. The recording stays private.",
+    "The finished H.264 video arrived in the review queue. We checked the MP4 through the factory player and verified its video and audio tracks. Watch the finished cut in Videos.",
   ],
 ] as const;
 
