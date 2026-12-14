@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="408" viewBox="0 0 1280 408" role="img" aria-labelledby="title desc">
+<title id="title">Factory Floor</title>
+<desc id="desc">Blueprint of a content factory. A scout proposes an idea, a person approves it, a Droid scripts it, the creator records it and an editing Droid renders a reel.</desc>
+<defs>
+ <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#badcff" opacity=".2"/></pattern>
+ <pattern id="major" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0V120" fill="none" stroke="#badcff" opacity=".32"/></pattern>
+ <g id="cross" stroke="#c2dcff" stroke-width="2"><path d="M-9 0H9M0 -9V9"/></g>
+ <g id="disc"><circle r="49" fill="#11509a" stroke="#e8f1ff" stroke-width="2"/><circle r="41" fill="none" stroke="#9fc0ee" stroke-width="5" stroke-dasharray="1 4.86"/></g>
+ <g id="arrow"><path d="M0 0h143" stroke="#e8f1ff" stroke-width="2" stroke-dasharray="8 6"/><path d="m133 -6 12 6-12 6" fill="#e8f1ff"/><circle cx="70" r="6" fill="#ffb347"/></g>
+</defs>
+<path fill="#0f4c9c" d="M0 0H1280V408H0z"/>
+<path fill="url(#grid)" d="M0 0H1280V408H0z"/><path fill="url(#major)" d="M0 0H1280V408H0z"/>
+<rect x="24" y="24" width="1232" height="360" fill="none" stroke="#9fc0ee"/>
+<use href="#cross" x="24" y="24"/><use href="#cross" x="1256" y="24"/><use href="#cross" x="24" y="384"/><use href="#cross" x="1256" y="384"/>
+<g font-family="monospace" fill="#e8f1ff">
+ <text x="63" y="112" font-size="75" font-weight="bold" letter-spacing="-4">Factory Floor</text>
+ <text x="68" y="151" font-size="21" fill="#c0daff">Draw the workflow. Watch the work move.</text>
+ <g transform="translate(910 60)">
+ <path d="M0 0H302V91H0ZM0 45H302M173 45V91" fill="#103f81" stroke="#aacaef"/>
+ <text x="16" y="29" font-size="18" letter-spacing="2">CONTENT FACTORY</text>
+ <text x="16" y="74" font-size="16">DWG  01 / 01</text><text x="190" y="74" font-size="16" fill="#ffbf62">42s · MP4</text>
+ </g>
+ <path d="M68 183H1212" stroke="#b6d4f6" opacity=".6"/>
+ <g transform="translate(0 265)">
+ <use href="#arrow" x="194"/><use href="#arrow" x="444"/><use href="#arrow" x="694"/><use href="#arrow" x="944"/>
+ <use href="#disc" x="140"/><use href="#disc" x="640"/><use href="#disc" x="1140"/>
+ <g fill="#103e80" stroke="#ffb347" stroke-width="3" stroke-dasharray="7 5"><circle cx="390" r="49"/><circle cx="890" r="49"/></g>
+ <g fill="none" stroke="#e8f1ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+ <circle cx="136" cy="-5" r="14"/><path d="m146 5 14 14"/>
+ <path d="m370 0 13 14 27-31" stroke="#ffb347" stroke-width="6"/>
+ <path d="M625-21h30v42h-30zM633-9h14M633 0h14M633 9h7"/>
+ <rect x="865" y="-16" width="50" height="32" rx="7"/><circle cx="890" r="8" fill="#ffb347" stroke="#ffb347"/>
+ </g>
+ <path d="M1129-19v38l29-19z" fill="#e8f1ff"/>
+ <g text-anchor="middle" font-size="18" letter-spacing="2">
+ <text x="140" y="83">SCOUT</text><text x="390" y="83" fill="#ffbf62">APPROVE</text><text x="640" y="83">SCRIPT</text><text x="890" y="83" fill="#ffbf62">RECORD</text><text x="1140" y="83">EDIT</text>
+ </g></g>
+</g></svg>
