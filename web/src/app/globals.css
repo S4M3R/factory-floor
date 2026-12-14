@@ -1878,3 +1878,17 @@ i.connected,
 ) {
   color: var(--orange);
 }
+.guest-access {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 5;
+  padding: 8px 12px;
+  font-size: 11px;
+}
+.guest-access span { color: var(--soft); margin-right: 10px; }
+.guest-access button { color: var(--orange); }
+@media (max-width: 880px) {
+  .guest-access span { display: none; }
+  .guest-access { bottom: 76px; }
+}

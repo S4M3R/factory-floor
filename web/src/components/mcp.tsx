@@ -1,3 +1,4 @@
+import { useGuest } from "@/lib/workspace";
 import { useEffect, useState } from "react";
 import { Settings } from "lucide-react";
 import { sources, monidURL, zernioURL, type Agent } from "@/lib/factory";
@@ -26,6 +27,7 @@ function inspect(key: string) {
   return request;
 }
 function useInfo(spec: Spec) {
+  const guest = useGuest();
   const key = JSON.stringify({
     name: spec.name,
     url: spec.url,
@@ -34,7 +36,7 @@ function useInfo(spec: Spec) {
   const [info, set] = useState<{ key: string; value: Info }>();
   useEffect(() => {
     let active = true;
-    if (!spec.url) return;
+    if (guest || !spec.url) return;
     const refresh = () =>
       inspect(key).then((value) => {
         if (active) set({ key, value });
@@ -45,7 +47,7 @@ function useInfo(spec: Spec) {
       active = false;
       clearInterval(interval);
     };
-  }, [key, spec.url]);
+  }, [key, spec.url, guest]);
   return key === info?.key ? info.value : undefined;
 }
 export function Led({ status }: { status?: ToolStatus }) {
@@ -95,6 +97,7 @@ export function McpLabel({ spec }: { spec: Spec }) {
 }
 export function ToolDetails({ spec }: { spec: Spec }) {
   const info = useInfo(spec);
+  if (useGuest()) return <p>Sign in to connect this tool.</p>;
   const details = info?.error || info?.tools.join(", ");
   return (
     <p className="tools-list">

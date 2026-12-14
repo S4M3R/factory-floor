@@ -1,3 +1,4 @@
+import { useGuest, saveDrawing } from "@/lib/workspace";
 import { useState } from "react";
 import { X } from "lucide-react";
 import { emptyFactory, slug, type Factory } from "@/lib/factory";
@@ -18,6 +19,7 @@ export function ConnectFactory({
   close: () => void;
   open: (f: Factory, path: string) => void;
 }) {
+  const guest = useGuest();
   const { path } = request;
   const others = list.filter((f) => f.id !== source.id && f.revision);
   const [id, target] = useState(request.target ?? others[0]?.id ?? "");
@@ -38,9 +40,7 @@ export function ConnectFactory({
   const agents = destination.nodes.filter(
     (n) =>
       n.type === "agent" &&
-      !destination.edges.some(
-        (e) => inputs.has(e.source) && e.target === n.id,
-      ),
+      !destination.edges.some((e) => inputs.has(e.source) && e.target === n.id),
   );
   const invalid = !id && (!slug(name) || list.some((f) => f.id === slug(name)));
   const outputs = placements(source);
@@ -69,13 +69,7 @@ export function ConnectFactory({
           if (next === destination) return open(destination, path);
           busy(true);
           try {
-            const res = await fetch("/api/factories", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify(next),
-            });
-            const data = await res.json();
-            if (!res.ok) throw Error(data.error);
+            const data = await saveDrawing(next, guest);
             open(data, path);
           } catch (err) {
             fail(

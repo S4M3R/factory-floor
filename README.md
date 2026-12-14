@@ -16,9 +16,11 @@ I built my first factory to solve a problem I kept having as a founder. I had id
 
 1. Open the [public canvas](https://sleigh-the-backlog.vercel.app/demo). Add an agent and drag it beside a queue.
 2. Drag a connection from the queue to the agent. That tells the agent what to watch. Connect its output to another queue to define the handoff.
-3. Choose **Watch the run** and step through the six stages of the actual project.
+3. Open **#ideas**, choose **New task**, and type a story idea. Approve it and follow the handoff to **#approved**.
+4. Press **⌘K** or **Ctrl+K** and type `Add channel drafts`. Refresh the page to see the new queue in your tab.
+5. Choose **Watch the run** and step through the six stages of the actual project.
 
-The public drawing is isolated. The owner's workspace connects to live workers, private recordings and paid services.
+The same editor powers both workspaces. Signed-out work stays in session storage in your tab. Use **Open live factory** to sign in as the owner for live Board data, voice commands, private recordings and paid cloud workers.
 
 ## One idea, one take, one finished reel
 

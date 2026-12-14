@@ -74,3 +74,11 @@ vercel deploy --prod --archive=tgz
 The `factory-wake` queue schedules the next wake after 45 seconds while enabled. The trigger forwards agent IDs only. Each worker opens its own Board profile, checks its saved inputs, claims an eligible task, renews the 180-second lease every 35 seconds and uses the SDK’s fenced claim methods. Monitors observe without claiming. Eve handles ideas and monitors through AI Gateway. Factory Droids use a fresh Vercel Sandbox for each job. The editor Droid composes a scene specification and the Remotion renderer produces a silent H.264 MP4.
 
 Drawings are append-only revisions in `factory/<id>/config`. Board rejects a leading underscore in a path segment. JSON above 9,900 bytes is stored as a gzip attachment on the revision. The cloud worker scope is the saved `content` and `editing` drawings, with task writes restricted to `factory/content/`. Other drawings remain editable. Worker control and activity records are separated by environment.
+
+## Using your own media
+
+The public source replaces private attachment IDs with environment variables. The editor and the tab-based approval flow work without them. For V11 rendering, provide your own licensed video project, B-roll and reviewed skill package.
+
+- Set `FACTORY_REEL_FILE_1` through `FACTORY_REEL_FILE_5` to the Board attachment IDs for the opening, street, headphones, team and closing clips in [reel.ts](agents/reel.ts).
+- Set the numbered `FACTORY_REEL_SKILL_FILE_*` variables in [reel-skill.ts](agents/reel-skill.ts) and pin the SHA-256 digest of each file you reviewed.
+- Use `ELEVENLABS_API_KEY` for Scribe transcription and instrumental generation. `OPENAI_API_KEY` enables the Whisper fallback and the owner’s voice editor.

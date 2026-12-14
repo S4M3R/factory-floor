@@ -1,3 +1,4 @@
+import { useGuest } from "@/lib/workspace";
 import { picture } from "@/lib/picture";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -261,6 +262,7 @@ export function PersonalFields({
   change,
   done,
 }: Props & { a: Agent; done?: (next: Factory) => void }) {
+  const guest = useGuest();
   const [name, setName] = useState(a.name);
   const [profile, setProfile] = useState(a.profile);
   const [error, setError] = useState("");
@@ -354,7 +356,8 @@ export function PersonalFields({
           </button>
         ))}
       </div>
-      {access === "mcp" &&
+      {!guest &&
+        access === "mcp" &&
         (onDemand ? (
           <small role="status">
             Remote MCP requires an input task. Choose CLI + Board skill to send
@@ -531,7 +534,7 @@ export function PersonalFields({
           Share updated instructions after changing the wiring or profile.
         </small>
       )}
-      {!onDemand && (
+      {!guest && !onDemand && (
         <Webhook
           factory={f.id}
           agent={a.id}

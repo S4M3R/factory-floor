@@ -26,6 +26,17 @@ export function proxy(req: NextRequest) {
     return response;
   }
   const password = process.env.FACTORY_PASSWORD;
+  if (req.nextUrl.pathname === "/demo") {
+    const owner =
+      password &&
+      req.headers.get("authorization") ===
+        `Basic ${Buffer.from("factory:" + password).toString("base64")}`;
+    const response = owner
+      ? NextResponse.redirect(new URL("/?owner=1", req.url))
+      : NextResponse.next();
+    response.headers.set("Cache-Control", "private, no-store");
+    return response;
+  }
   if (
     !password &&
     (!process.env.VERCEL || process.env.VERCEL_ENV === "preview")
@@ -45,4 +56,4 @@ export function proxy(req: NextRequest) {
     headers: { "WWW-Authenticate": 'Basic realm="Factory Floor"' },
   });
 }
-export const config = { matcher: ["/", "/api/:path*"] };
+export const config = { matcher: ["/", "/demo", "/api/:path*"] };

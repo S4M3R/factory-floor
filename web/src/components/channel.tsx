@@ -1,3 +1,4 @@
+import { guestActions, guestComments } from "@/lib/guest-tasks";
 import { VideoPlayer, WatchButton } from "./video-player";
 import { attachmentUrl, playable } from "@/lib/video";
 import { ClipDrop } from "./clip-drop";
@@ -61,9 +62,10 @@ export function QueueFace({
         )}
         #{name.split("/").at(-1)}
       </div>
-      {!compact && queue.tasks.some((t) => t.path === footage) && (
-        <ClipDrop tasks={queue.tasks} />
-      )}
+      {!compact &&
+        queue.tasks.some((t) => t.path === footage && !guestComments(t)) && (
+          <ClipDrop tasks={queue.tasks} />
+        )}
       {compact ? (
         queue.count ? (
           <b>{queue.count} waiting</b>
@@ -220,11 +222,13 @@ function Card({
   act: Act;
   busy: boolean;
 }) {
+  const guest = !!guestActions(snapshot);
   const [entries, show] = useState<ThreadItem[]>();
   const [reply, setReply] = useState("");
   const [reason, setReason] = useState<string>();
   const [refresh, reload] = useState(0);
   useEffect(() => {
+    if (guest) return;
     const ac = new AbortController();
     fetch("/api/thread?id=" + encodeURIComponent(t.id), { signal: ac.signal })
       .then(async (r) => {
@@ -236,7 +240,7 @@ function Card({
         if (!ac.signal.aborted) show([]);
       });
     return () => ac.abort();
-  }, [t.id, t.replies, t.version, refresh]);
+  }, [guest, t.id, t.replies, t.version, refresh]);
   const seconds = Math.max(
     0,
     Math.ceil((Date.parse(t.until ?? "") - snapshot.now) / 1000),
@@ -344,6 +348,7 @@ function Card({
     <div className="card-details">
       {entries?.[0] && <Extras entry={entries[0]} root={t.id} />}
       {canWrite &&
+        !guest &&
         t.path === footage &&
         !t.managedBy &&
         t.state === "completed" && (
@@ -464,6 +469,13 @@ function Card({
           ))}
         </div>
       )}
+      {guest &&
+        guestComments(t)?.map((comment, i) => (
+          <div className="thread-entry" key={i}>
+            <b>You</b>
+            <Body text={comment} />
+          </div>
+        ))}
       {entries?.slice(1).map((entry, i) => (
         <div className="thread-entry" key={i}>
           <b>{entry.by}</b>
@@ -540,11 +552,24 @@ export function ChannelPanel({
     selected === ""
       ? ""
       : (list.find((t) => t.id === selected)?.id ?? list[0]?.id);
-  const canWrite = status === "Live" && path.startsWith(contentPrefix);
+  const guest = status === "In this tab" || !!guestActions(snapshot);
+  const canWrite =
+    guest || (status === "Live" && path.startsWith(contentPrefix));
   const act: Act = async (action, id, text) => {
     setBusy(true);
     fail("");
     try {
+      if (guest) {
+        const change = guestActions(snapshot);
+        if (!change) throw Error("Wait for the local queue to load.");
+        change({ action, id, path, text, factory });
+        if (action === "create") {
+          setFilter("");
+          select(id);
+        }
+        if (action === "approve" || action === "cancel") select(undefined);
+        return true;
+      }
       const res = await fetch("/api/tasks", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -616,7 +641,7 @@ export function ChannelPanel({
           <summary>Channel settings & connections</summary>
           {children}
         </details>
-        {path === recording && (
+        {!guest && path === recording && (
           <p className="no-tasks">
             {snapshot.linear
               ? snapshot.drive
@@ -625,7 +650,7 @@ export function ChannelPanel({
               : "Linear is not connected here. New recordings stay on Board."}
           </p>
         )}
-        {path === footage && (
+        {!guest && path === footage && (
           <p className="no-tasks">
             Type a brief to generate motion graphics without a clip.{" "}
             {snapshot.drive ? (
@@ -655,7 +680,7 @@ export function ChannelPanel({
               <small>{elapsed(snapshot.now - Date.parse(t.createdAt))}</small>
               <ChevronDown />
             </button>
-            {path === recording && (
+            {!guest && path === recording && (
               <div className="linear-issue">
                 {recordingLink(t.labels) ? (
                   <a
@@ -672,17 +697,20 @@ export function ChannelPanel({
                 {t.labels?.state && " · " + t.labels.state}
               </div>
             )}
-            {active === t.id && (path === footage || droids.length > 0) && (
-              <DroidActivity
-                factory={factory}
-                task={t}
-                agents={droids}
-                inspect={openDroid}
-                canWrite={canWrite}
-                now={snapshot.now}
-              />
-            )}
-            {path === footage &&
+            {!guest &&
+              active === t.id &&
+              (path === footage || droids.length > 0) && (
+                <DroidActivity
+                  factory={factory}
+                  task={t}
+                  agents={droids}
+                  inspect={openDroid}
+                  canWrite={canWrite}
+                  now={snapshot.now}
+                />
+              )}
+            {!guest &&
+              path === footage &&
               canWrite &&
               !isApproval(t) &&
               (active !== t.id || !waitingForVideo(t)) && (
@@ -742,7 +770,11 @@ export function ChannelPanel({
             "Dismiss"
           )}
         </button>
-        <code>vercel board tail {path}</code>
+        {guest ? (
+          <small>In this tab · cloud workers off</small>
+        ) : (
+          <code>vercel board tail {path}</code>
+        )}
       </footer>
     </aside>
   );

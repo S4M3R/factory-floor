@@ -9,6 +9,7 @@ import {
   deletionQuestion,
   type Plan,
 } from "@/lib/voice/changes";
+import { guestCommand } from "@/lib/voice/guest-command";
 import { decision, startVoice, type Phase } from "@/lib/voice/realtime";
 import { renderSketch, sketch } from "@/lib/voice/sketch";
 import { displayName, type Factory, type Station } from "@/lib/factory";
@@ -18,6 +19,7 @@ import { Layer, type Pin } from "./layer";
 import "./orb.css";
 
 type Props = {
+  guest?: boolean;
   f: Factory;
   mode: Mode;
   selected?: string;
@@ -45,6 +47,7 @@ function location(f: Factory, id: string) {
 }
 
 export function useOrb({
+  guest = false,
   f,
   mode,
   selected,
@@ -321,7 +324,7 @@ export function useOrb({
       (n) =>
         edit.removed.has(n.id) && (n.type === "agent" || n.type === "channel"),
     );
-    if (deleted.length && !live.current.now)
+    if (!guest && deleted.length && !live.current.now)
       return ask("Could you retry once Board connects?");
     const mentioned = (n: Station) =>
       [displayName(n), n.id].some((name) =>
@@ -404,6 +407,20 @@ export function useOrb({
     type(false);
     const controller = (request.current = new AbortController());
     try {
+      if (guest) {
+        const local = guestCommand(
+          base,
+          text,
+          pin ? pin.nodeId : selected,
+          timezone(),
+        );
+        if (!local)
+          throw Error(
+            "Try “Arrange in a grid”, “Add channel drafts” or “Add a Droid to watch ideas”. AI and voice require owner sign-in.",
+          );
+        present(base, local, text, pin?.id);
+        return;
+      }
       if (
         pin?.nodeId &&
         /^(remove|delete) (this|it)( (one|agent|channel|note))?[.!]?$/i.test(
@@ -468,6 +485,7 @@ export function useOrb({
     latest.current = handlers();
   });
   function toggle() {
+    if (guest) return keyboard();
     if (active) {
       voice.current?.close();
       voice.current = undefined;
@@ -548,11 +566,17 @@ export function useOrb({
   }
   function keyboard() {
     if (active) return;
+    if (guest && !pending) {
+      hear("");
+      say(
+        "Local commands · Try “Arrange in a grid” or “Add channel drafts”. AI and voice require owner sign-in.",
+      );
+    }
     type(true);
     input.current?.focus();
   }
   const status = {
-    idle: "Press to talk",
+    idle: guest ? "Type a local command" : "Press to talk",
     connecting: "Connecting…",
     listening: "Listening · pause to send",
     thinking: "Thinking…",
@@ -566,7 +590,9 @@ export function useOrb({
       cursor={current || active || pending ? cursor : undefined}
       ring={ring}
       chip={
-        drawing ? { x: drawing.info.x, y: drawing.info.bottom + 10 } : undefined
+        !guest && drawing
+          ? { x: drawing.info.x, y: drawing.info.bottom + 10 }
+          : undefined
       }
       post={post}
       remove={(id) => {
@@ -613,7 +639,11 @@ export function useOrb({
             maxLength={800}
             onChange={(e) => write(e.target.value)}
             placeholder={
-              pending ? "Type yes or no…" : "Ask AI to change the factory…"
+              pending
+                ? "Type yes or no…"
+                : guest
+                  ? "Type a local command…"
+                  : "Ask AI to change the factory…"
             }
           />
           <button disabled={!command.trim() || active} title="Send command">
@@ -635,7 +665,13 @@ export function useOrb({
           className="voice-orb"
           title={phase === "thinking" ? status : active ? "Stop voice" : status}
           disabled={phase === "thinking" && !voiceOn}
-          aria-label={active ? "Stop voice" : "Press to talk"}
+          aria-label={
+            guest
+              ? "Open local commands"
+              : active
+                ? "Stop voice"
+                : "Press to talk"
+          }
           aria-pressed={voiceOn}
           onClick={toggle}
         >
