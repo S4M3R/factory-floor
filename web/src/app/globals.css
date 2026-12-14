@@ -232,6 +232,10 @@ h3 {
   position: absolute;
   inset: 82px 0 100px;
 }
+/* Both flow views sit above their own blueprint grid, even in dark mode. */
+.react-flow {
+  --xy-background-color: transparent;
+}
 .surface .react-flow {
   overflow: visible !important;
 }
