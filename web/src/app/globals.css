@@ -1913,7 +1913,7 @@ i.connected,
   transform: rotate(-5deg);
   text-shadow: 0 2px 4px #082d60;
 }
-.cut-arrow svg { position: absolute; right: -8px; top: calc(100% + 4px); }
+.cut-arrow svg { position: absolute; width: 62px; height: 45px; right: -8px; top: calc(100% + 4px); }
 @media(max-width: 560px) {
   .guest-access .cut-arrow {font-size: 19px; right: 15%;}
   .guest-access form button {font-size: 10px;}
