@@ -1,0 +1,15 @@
+{
+  "framework": "nextjs",
+  "installCommand": "bun install --frozen-lockfile",
+  "crons": [{ "path": "/api/schedule", "schedule": "* * * * *" }],
+  "functions": {
+    "src/app/api/worker/route.ts": {
+      "experimentalTriggers": [
+        {
+          "type": "queue/v2beta",
+          "topic": "factory-wake"
+        }
+      ]
+    }
+  }
+}

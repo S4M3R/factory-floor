@@ -1,0 +1,93 @@
+.watch-dialog {
+  margin: auto;
+  width: min(94vw, 1000px);
+  max-height: 94dvh;
+  padding: 0;
+  border: 1px solid #ffffff40;
+  border-radius: 10px;
+  color: var(--ink);
+  background: #080f1b;
+  box-shadow: 0 20px 80px #0007;
+}
+.watch-dialog::backdrop {
+  background: #020b1bd9;
+  backdrop-filter: blur(4px);
+}
+.watch-heading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px 8px 18px;
+}
+.watch-heading strong {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.watch-heading a,
+.watch-heading button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 5px;
+}
+.watch-heading a:hover {
+  background: var(--hover);
+}
+.factory-video {
+  overflow: hidden;
+  background: #05070b;
+  color: var(--ink);
+  border-radius: 6px;
+  margin: 10px 0;
+}
+.factory-video video {
+  width: 100%;
+  max-height: 54dvh;
+  min-height: 132px;
+  object-fit: contain;
+  background: black;
+}
+.watch-dialog .factory-video {
+  margin: 0;
+  border-radius: 0;
+}
+.watch-dialog video {
+  height: min(80dvh, calc(94dvh - 52px));
+}
+.factory-video [role="status"] {
+  padding: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12px;
+}
+.factory-video [role="status"] :is(a, button) {
+  text-decoration: underline;
+}
+.watch-button.compact {
+  flex: none;
+  background: var(--ink);
+  color: var(--rail);
+  font-size: 10px;
+  line-height: 16px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 10px;
+  gap: 3px;
+}
+.watch-button.compact:hover:not(:disabled) {
+  background: var(--orange);
+  color: #082449;
+}
+.watch-button.compact svg {
+  width: 10px;
+  height: 10px;
+}
+.titles:has(.watch-button) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+}

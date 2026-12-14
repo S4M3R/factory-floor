@@ -1,0 +1,79 @@
+.agent-execution {
+  --signal: var(--soft);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  margin-top: 12px;
+  border-left: 2px solid var(--signal);
+  border-radius: 4px;
+  padding: 10px;
+  background: #06285480;
+  font-size: 11px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.agent-execution[data-phase="ok"] {
+  --signal: var(--green);
+}
+.agent-execution[data-phase="waiting"] {
+  --signal: var(--orange);
+}
+.agent-execution[data-phase="failed"] {
+  --signal: #ffada3;
+}
+.agent-execution .execution-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--signal);
+  font-size: 12px;
+}
+.agent-execution svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+.agent-execution [role="alert"] {
+  color: var(--signal);
+  white-space: pre-wrap;
+}
+.agent-execution .execution-meta,
+.agent-execution .execution-session {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 3px;
+  color: #c0d8fa;
+  font-size: 10px;
+}
+.agent-execution .execution-meta:empty {
+  display: none;
+}
+.agent-execution .execution-session button {
+  padding: 3px;
+  gap: 4px;
+}
+.agent-execution .execution-session code {
+  width: 100%;
+  user-select: all;
+}
+.agent-execution pre {
+  max-height: 126px;
+  padding: 6px;
+  background: #062956;
+  font: inherit;
+  font-size: 10px;
+  white-space: pre-wrap;
+  overflow: auto;
+}
+
+.execution-history {
+  margin-top: 10px;
+  font-size: 11px;
+  color: var(--soft);
+}
+.execution-history summary {
+  cursor: pointer;
+}

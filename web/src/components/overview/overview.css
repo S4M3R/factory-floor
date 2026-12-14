@@ -1,0 +1,191 @@
+.overview .react-flow__handle {
+  opacity: 0;
+}
+.overview button.drawing {
+  position: relative;
+  width: 400px;
+  height: 262px;
+  display: block;
+  text-align: left;
+  padding: 17px 16px;
+  background: #062c63b5;
+  border: 1.8px solid var(--ink);
+}
+.overview button.drawing:hover {
+  background: #103d79;
+  box-shadow: 0 0 0 4px #e8f1ff29;
+}
+.overview .drawing strong {
+  display: block;
+  font-size: 17px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.overview .drawing > span:not(.longest) {
+  display: block;
+  color: var(--soft);
+  font-size: 12px;
+  margin-top: 3px;
+}
+.overview button.drawing.slow {
+  border-color: var(--orange);
+}
+.longest {
+  position: absolute;
+  top: 100%;
+  left: -2px;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--orange);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 8px 0;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+}
+.overview .miniature {
+  position: relative;
+  margin-top: 12px;
+  pointer-events: none;
+}
+.overview .miniature > div {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+.overview .mini-agent {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--fill);
+  border: 1.4px solid var(--ink);
+}
+.overview .miniature .channel {
+  width: 86px;
+  min-height: 27px;
+  padding: 3px 7px;
+  text-align: left;
+  font-size: 11px;
+}
+.overview .miniature .folder {
+  font-size: 8.5px;
+  height: 16px;
+  top: -17px;
+  padding: 3px 10px 3px 5px;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 100%, 0 100%);
+}
+.overview .miniature .triangle {
+  width: 7px;
+  height: 6px;
+  margin-right: 4px;
+}
+.overview button.bridge {
+  position: relative;
+  border: 2px solid var(--orange);
+  background: var(--fill);
+  text-align: left;
+  gap: 0;
+}
+.overview button.bridge:hover {
+  background: #205fa8;
+}
+.overview .bridge .folder {
+  top: -23px;
+  left: -2px;
+}
+.shared-caption {
+  color: var(--ink);
+  font-size: 11px;
+  padding-top: 9px;
+  margin-top: 10px;
+  border-top: 1px dashed var(--line);
+}
+.overview-hint {
+  position: absolute;
+  bottom: 24px;
+  left: 26px;
+  font: 500 24px Caveat;
+  pointer-events: none;
+}
+.overview-status {
+  margin-left: auto;
+  color: var(--ink);
+  font-size: 12px;
+}
+@media (max-width: 600px) {
+  .overview-hint {
+    bottom: 68px;
+    font-size: 20px;
+  }
+}
+.door-pill {
+  background: var(--panel);
+  border: 2px dashed var(--orange);
+  border-radius: 40px;
+  width: 238px;
+  padding: 11px 20px;
+  cursor: pointer;
+  text-align: left;
+}
+.door-pill b {
+  display: block;
+  color: white;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+.door-pill span {
+  color: var(--soft);
+  font-size: 11px;
+}
+.door-pill:hover,
+.door-pill:has(.connectingto) {
+  background: var(--fill);
+  border-style: solid;
+}
+.door-pill .react-flow__handle {
+  background: var(--orange);
+  border: 0;
+  width: 12px;
+  height: 12px;
+  opacity: 0;
+}
+.door-pill:hover .react-flow__handle,
+.mode-wire .door-pill .react-flow__handle {
+  opacity: 1;
+}
+button.share-input {
+  font-size: 12px;
+  color: var(--orange);
+  margin: 0 0 12px;
+}
+.modal.link-picker select {
+  margin: 6px 0 14px;
+}
+.overview .react-flow__node-tile {
+  pointer-events: all !important;
+}
+.overview .miniature > svg {
+  width: 364px;
+  height: 168px;
+}
+.overview .topbar .panel,
+.overview .topbar b {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+}
+.overview .overview-hint {
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}

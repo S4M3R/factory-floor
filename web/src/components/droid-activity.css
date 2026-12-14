@@ -1,0 +1,61 @@
+.droid-activity {
+  display: grid;
+  gap: 6px;
+  padding: 11px 12px;
+  margin: 0 14px 12px;
+  font-size: 11px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  background: #082c613d;
+  border-radius: 5px;
+  border-left: 2px solid var(--state);
+}
+.droid-activity .droid-phase,
+.droid-activity .droid-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.droid-phase i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--state);
+}
+.droid-phase strong {
+  font-size: 12px;
+  color: var(--state);
+}
+.droid-activity time,
+.droid-activity small {
+  color: #c0d8fa;
+  font-size: 10px;
+}
+.droid-phase time,
+.droid-links button:last-child {
+  margin-left: auto;
+}
+.droid-activity button,
+.droid-activity a {
+  color: var(--ink);
+  gap: 4px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.droid-activity summary {
+  cursor: pointer;
+  color: #c0d8fa;
+}
+.droid-activity code,
+.droid-activity pre {
+  user-select: text;
+}
+.droid-activity pre {
+  white-space: pre-wrap;
+  max-height: 180px;
+  overflow: auto;
+  background: #062956;
+  margin-top: 6px;
+  padding: 8px;
+}

@@ -1,0 +1,10 @@
+.board
+.env*
+screenshots
+tests
+*.tsbuildinfo
+.next
+node_modules
+.factory-input
+.eve
+cloud/.eve
