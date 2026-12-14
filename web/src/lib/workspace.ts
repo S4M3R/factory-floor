@@ -1,21 +1,16 @@
 import { createContext, useContext } from "react";
 import { factorySchema, type Factory } from "./factory";
-import { content } from "./content";
+import { showcaseFactories } from "./showcase";
 
 export const Guest = createContext(false);
 export function useGuest() {
   return useContext(Guest);
 }
-const key = "factory-floor:drawings:v1";
+const key = "factory-floor:drawings:v2";
 export function guestFactories(): Factory[] {
   const raw = sessionStorage.getItem(key);
   if (raw) return factorySchema.array().min(1).parse(JSON.parse(raw));
-  const start = content();
-  for (const n of start.nodes) {
-    if (n.type === "note" && n.id === "plan")
-      n.text = "Open #ideas → New task\nApprove it, then check #approved";
-  }
-  return [{ ...start, revision: 1 }];
+  return structuredClone(showcaseFactories);
 }
 export async function saveDrawing(f: Factory, guest: boolean) {
   if (guest) {

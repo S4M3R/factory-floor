@@ -1892,3 +1892,7 @@ i.connected,
   .guest-access span { display: none; }
   .guest-access { bottom: 76px; }
 }
+.guest-access {display:flex;align-items:center;gap:12px;padding:6px 10px}
+.guest-access .create-cut {background:var(--orange);color:#061e40;padding:7px 10px;font-weight:600;border-radius:5px}
+.guest-access form button {color:var(--soft)}
+@media(max-width:980px){.guest-access{bottom:86px;right:8px;gap:7px;flex-wrap:wrap;max-width:94vw}}

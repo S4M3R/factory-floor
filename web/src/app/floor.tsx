@@ -27,6 +27,8 @@ import {
   CloudUpload,
   X,
 } from "lucide-react";
+import { VisitorRun } from "@/components/visitor-run";
+import { VisitorLibrary } from "@/components/visitor-library";
 import { DemoRun } from "@/components/demo-run";
 import { useGuest, guestFactories, saveDrawing } from "@/lib/workspace";
 import { useGuestTasks } from "@/lib/guest-tasks";
@@ -48,6 +50,7 @@ import {
   newId,
   remove,
   slug,
+  type Agent,
   type Factory,
   type Station,
 } from "@/lib/factory";
@@ -258,6 +261,8 @@ function Editor({
   loadError,
 }: Props) {
   const guest = useGuest();
+  const [library, viewLibrary] = useState(false);
+  const [visitorRun, runVisitor] = useState<{ agent?: Agent }>();
   const [showRun, show] = useState(false);
   const [f, setF] = useState(initial);
   const flow = useReactFlow();
@@ -635,12 +640,15 @@ function Editor({
       >
         <Canvas
           notify={notify}
+          runGuest={guest ? (agent) => runVisitor({ agent }) : undefined}
           playUnavailable={
-            offline
-              ? "Run agents on Vercel"
-              : dirty || saving || !f.revision || loadError
-                ? "Save the factory before running"
-                : undefined
+            guest
+              ? undefined
+              : offline
+                ? "Run agents on Vercel"
+                : dirty || saving || !f.revision || loadError
+                  ? "Save the factory before running"
+                  : undefined
           }
           others={others}
           open={changeFactory}
@@ -791,13 +799,29 @@ function Editor({
         )}
         {guest && (
           <div className="guest-access panel">
-            <span>Tab workspace</span>
+            <button className="create-cut" onClick={() => runVisitor({})}>
+              + Create video
+            </button>
+            <button onClick={() => viewLibrary(true)}>
+              Videos · {report.tasks.filter((t) => t.video).length}
+            </button>
             <form action="/" method="get" style={{ display: "inline" }}>
               <button name="owner" value="1">
                 Open live factory ↗
               </button>
             </form>
           </div>
+        )}
+        {guest && library && (
+          <VisitorLibrary snapshot={report} close={() => viewLibrary(false)} />
+        )}
+        {guest && visitorRun && (
+          <VisitorRun
+            snapshot={report}
+            factories={[f, ...others]}
+            initialAgent={visitorRun.agent}
+            close={() => runVisitor(undefined)}
+          />
         )}
         {showRun && <DemoRun close={() => show(false)} />}
         {orb.dock}

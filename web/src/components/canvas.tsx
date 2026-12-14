@@ -60,6 +60,7 @@ export type Mode =
   | "comment";
 type Props = {
   notify: (message: string) => void;
+  runGuest?: (agent: Agent) => void;
   playUnavailable?: string;
   f: Factory;
   others: Factory[];
@@ -85,6 +86,7 @@ type Props = {
 };
 export function Canvas({
   notify,
+  runGuest,
   playUnavailable,
   f,
   others,
@@ -179,13 +181,13 @@ export function Canvas({
       now: snapshot.now,
       ...(n.type === "agent" && n.schedule
         ? {
-            play: () => void play(n),
+            play: () => (runGuest ? runGuest(n) : void play(n)),
             playing: playing.has(n.id),
             playUnavailable:
               playUnavailable ||
               (locked
                 ? "Finish editing before running"
-                : !eligibleInput(f, n)
+                : !runGuest && !eligibleInput(f, n)
                   ? "Check this agent’s schedule input"
                   : undefined),
           }

@@ -1,0 +1,904 @@
+{
+  "factories": [
+    {
+      "id": "content",
+      "name": "Idea factory",
+      "revision": 118,
+      "nodes": [
+        {
+          "id": "ideas",
+          "x": 386,
+          "y": 416,
+          "type": "channel",
+          "path": "factory/content/ideas"
+        },
+        {
+          "id": "approved",
+          "x": 654,
+          "y": 416,
+          "type": "channel",
+          "path": "factory/content/approved"
+        },
+        {
+          "id": "idea-agent",
+          "x": -77.1821537445309,
+          "y": 384.49661673398356,
+          "type": "agent",
+          "kind": "eve",
+          "operation": "ideas",
+          "name": "instagram-x-tiktok-researcher",
+          "model": "openai/gpt-5-mini",
+          "instructions": "Propose two short video concepts. Use one owned post and a matching reference for each. Give a strong hook and explain why the numbers support it.",
+          "schedule": {
+            "cron": "0 9 * * 1",
+            "timezone": "America/Los_Angeles",
+            "enabled": true
+          },
+          "tools": [
+            {
+              "name": "Zernio",
+              "url": "https://mcp.zernio.com/mcp",
+              "icon": "/logos/mcp/zernio.svg"
+            },
+            {
+              "name": "monid",
+              "url": "https://api.monid.ai/v1/run",
+              "icon": "/logos/mcp/monid.svg"
+            }
+          ]
+        },
+        {
+          "id": "agustin",
+          "x": 520,
+          "y": 186,
+          "type": "agent",
+          "kind": "person",
+          "name": "Agustin",
+          "model": "",
+          "instructions": "",
+          "tools": [],
+          "initials": "AS"
+        },
+        {
+          "id": "plan",
+          "x": 1056.6092678056546,
+          "y": -188.13843434113653,
+          "type": "note",
+          "text": "Factory"
+        },
+        {
+          "id": "me",
+          "x": 663,
+          "y": 43,
+          "type": "text",
+          "text": "it’s me lol"
+        },
+        {
+          "id": "arrow",
+          "x": 569,
+          "y": 69,
+          "type": "doodle",
+          "points": [
+            [
+              36,
+              -22
+            ],
+            [
+              30,
+              -21
+            ],
+            [
+              19,
+              -18
+            ],
+            [
+              4,
+              -14
+            ],
+            [
+              -9,
+              -9
+            ],
+            [
+              -21,
+              -3
+            ],
+            [
+              -33,
+              6
+            ],
+            [
+              -36,
+              11
+            ],
+            [
+              -32,
+              0
+            ],
+            [
+              -27,
+              -7
+            ],
+            [
+              -33,
+              4
+            ],
+            [
+              -36,
+              12
+            ],
+            [
+              -29,
+              11
+            ],
+            [
+              -18,
+              8
+            ]
+          ]
+        },
+        {
+          "id": "86674658-28d9-4348-8440-8853b9903571",
+          "x": 783,
+          "y": 192,
+          "type": "doodle",
+          "points": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "b7500302-c77e-4fed-a21c-74eb8619c139",
+          "x": 793,
+          "y": 188,
+          "type": "doodle",
+          "points": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "69900b87-88b3-4ccf-98af-1bac0266c96d",
+          "x": 797,
+          "y": 191,
+          "type": "doodle",
+          "points": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "06a6ab94-ba0a-4ed5-a62d-e31bedac87d4",
+          "x": 795,
+          "y": 189.5,
+          "type": "doodle",
+          "points": [
+            [
+              0,
+              -0.5
+            ],
+            [
+              0,
+              0.5
+            ]
+          ]
+        },
+        {
+          "id": "b7bd16db-0251-47fa-9bfe-ab9ded4b1727",
+          "x": -57.225993973313706,
+          "y": 171.76772957338954,
+          "type": "agent",
+          "kind": "grok",
+          "name": "Idea Generation",
+          "model": "",
+          "instructions": "",
+          "tools": []
+        },
+        {
+          "id": "07631014-8413-4d48-9af3-2e8c8e0c958c",
+          "x": -77.46369056511074,
+          "y": 643.6935783526734,
+          "type": "agent",
+          "kind": "droid",
+          "operation": "ideas",
+          "name": "ai-news",
+          "model": "claude-opus-5-5",
+          "instructions": "Once per day, research the latest AI news from reputable sources. Summarize key developments into concise content ideas and hand off to factory/content/ideas. Include source links, a short rationale for relevance, and avoid duplicates.",
+          "schedule": {
+            "cron": "0 9 * * *",
+            "timezone": "America/Los_Angeles",
+            "enabled": true
+          },
+          "tools": []
+        },
+        {
+          "id": "8ddb27c5-4700-4ec3-b287-b2ce4dfa6670",
+          "x": 994.8196826097054,
+          "y": 484.8215308116724,
+          "type": "agent",
+          "kind": "droid",
+          "webResearch": true,
+          "name": "Deep research droid",
+          "model": "claude-opus-5-5",
+          "instructions": "When an item is approved, perform deeper research on the topic. Find similar content and summarize what appears to work, including a brief rationale and any useful references. Then hand off the result to factory/content/editing-handoff.",
+          "tools": [],
+          "below": true
+        },
+        {
+          "id": "43218989-80d9-4e13-9bf1-be7993d7ec13",
+          "x": 1253.972082485422,
+          "y": 478.49652594954557,
+          "type": "channel",
+          "path": "factory/content/editing-handoff"
+        },
+        {
+          "id": "4111279a-d25c-4363-940d-c5748bbfdd79",
+          "x": 524.6137500788055,
+          "y": 567.1252842791274,
+          "type": "agent",
+          "kind": "grok",
+          "picture": "/logos/grok-bot-chief-of-staff.svg",
+          "note": "Tells you what needs your attention.",
+          "name": "Cheif of staff",
+          "model": "",
+          "instructions": "",
+          "tools": [],
+          "below": true
+        },
+        {
+          "id": "e7c1dcdb-3ce8-4e53-b912-fd6d26547bc3",
+          "x": 495.33560667959273,
+          "y": 753.1984833194138,
+          "type": "note",
+          "text": "It goes to my grok bot to approve it",
+          "anchored": false
+        },
+        {
+          "id": "5da874d3-0c67-4c3c-bd07-8ae8367d7237",
+          "x": 120.7906631287948,
+          "y": 77.45028903543762,
+          "type": "text",
+          "text": "Idea creator agents!!",
+          "anchored": true
+        },
+        {
+          "id": "33d3bdb3-5faa-417f-a582-a705bcbf74ca",
+          "x": 891.6549499758238,
+          "y": 378.72351327573057,
+          "type": "text",
+          "text": "Add more info to the idea ",
+          "anchored": true
+        },
+        {
+          "id": "8fd57eb3-7759-4a0a-acff-e9d708e675d0",
+          "x": -7.236312435903926,
+          "y": 833.0812086818503,
+          "type": "agent",
+          "kind": "droid",
+          "webResearch": true,
+          "name": "Model launch idea scout",
+          "model": "gpt-5.4-mini",
+          "instructions": "Use WebSearch to find people building playable games with GPT-6.3 Astra. Focus on the human creator, the game mechanic they designed, and what happened when someone played it. Look for original posts, demos or game jams with working links. Use https://openai.com/index/introducing-gpt-6-3-astra/ as background on playtesting, not evidence of any creator's work.\nProduce exactly ONE concise Markdown reel pitch for Agustin. Start with a short # title mentioning GPT-6.3 and games. Give a spoken hook, a specific creator and game with a source when verified, three visual beats for 30 seconds, a viewer challenge, and links. Never invent names, quotes, results or metrics. If no verified creator is available, propose an original experiment: invite two people to build different games with GPT-6.3 from the same one-button brief and swap controllers. State what we would test, without claiming it happened. Vary the mechanic between runs. Factory Floor handles the handoff to Ideas.\nVerified starting example: Anton Biryukov at Ramp used GPT-6.3 Astra to build a physics puzzle game testing how AI learns from mistakes. Source: https://www.youtube.com/watch?v=w8gtRpm40QA . Look for other creators too. Separate our planned gameplay challenge from what the creator actually did.",
+          "schedule": {
+            "cron": "0 * * * *",
+            "timezone": "America/Los_Angeles",
+            "enabled": true
+          },
+          "tools": [],
+          "below": true
+        }
+      ],
+      "edges": [
+        {
+          "id": "edge-ideas",
+          "source": "idea-agent",
+          "target": "ideas",
+          "kind": "hands off to"
+        },
+        {
+          "id": "edge-agustin",
+          "source": "ideas",
+          "target": "agustin",
+          "kind": "watches"
+        },
+        {
+          "id": "edge-approved",
+          "source": "agustin",
+          "target": "approved",
+          "kind": "hands off to"
+        },
+        {
+          "id": "77ee91f4-2c84-4d41-975b-a323c818ae6c",
+          "source": "b7bd16db-0251-47fa-9bfe-ab9ded4b1727",
+          "target": "ideas",
+          "kind": "hands off to"
+        },
+        {
+          "id": "862a01c3-1d85-4cd3-a291-7ee0c5920447",
+          "source": "07631014-8413-4d48-9af3-2e8c8e0c958c",
+          "target": "ideas",
+          "kind": "hands off to"
+        },
+        {
+          "id": "40411fed-3d34-4964-817f-7af8e4d6ad5c",
+          "source": "approved",
+          "target": "8ddb27c5-4700-4ec3-b287-b2ce4dfa6670",
+          "kind": "watches"
+        },
+        {
+          "id": "23edfa30-f3ce-40a4-82af-ff1364327e76",
+          "source": "8ddb27c5-4700-4ec3-b287-b2ce4dfa6670",
+          "target": "43218989-80d9-4e13-9bf1-be7993d7ec13",
+          "kind": "hands off to"
+        },
+        {
+          "id": "fb54c18d-911b-462b-b0f1-d9539e07f642",
+          "source": "ideas",
+          "target": "4111279a-d25c-4363-940d-c5748bbfdd79",
+          "kind": "watches"
+        },
+        {
+          "id": "82563d9d-9e77-4c16-acd5-3691fcb845cf",
+          "source": "4111279a-d25c-4363-940d-c5748bbfdd79",
+          "target": "approved",
+          "kind": "hands off to"
+        },
+        {
+          "id": "0517f92f-8640-4c1a-99cd-c31a64edee57",
+          "source": "8fd57eb3-7759-4a0a-acff-e9d708e675d0",
+          "target": "ideas",
+          "kind": "hands off to"
+        }
+      ]
+    },
+    {
+      "id": "editing",
+      "name": "Editing factory",
+      "revision": 25,
+      "nodes": [
+        {
+          "id": "to-record",
+          "x": 922,
+          "y": 416,
+          "type": "channel",
+          "path": "factory/content/to-record"
+        },
+        {
+          "id": "footage",
+          "x": 1190,
+          "y": 416,
+          "type": "channel",
+          "path": "factory/content/footage"
+        },
+        {
+          "id": "videos",
+          "x": 1458,
+          "y": 416,
+          "type": "channel",
+          "path": "factory/content/videos-for-review"
+        },
+        {
+          "id": "script-droid",
+          "x": 788,
+          "y": 186,
+          "type": "agent",
+          "kind": "droid",
+          "operation": "script",
+          "name": "script-droid",
+          "model": "claude-opus-5-5",
+          "instructions": "Write a 30-second voiceover. Start with the approved hook, give one specific example and finish with an actionable takeaway. Also provide a visual storyboard reference for recording: include a simple sequence of shots or frames, with brief descriptions and any reference images or placeholders that clarify what should be captured.",
+          "tools": []
+        },
+        {
+          "id": "recorder",
+          "x": 1056,
+          "y": 186,
+          "type": "agent",
+          "kind": "person",
+          "note": "Record the clip and mark the Linear issue Done.",
+          "name": "Agustin",
+          "model": "",
+          "instructions": "",
+          "tools": [],
+          "initials": "AS"
+        },
+        {
+          "id": "edit-droid",
+          "x": 1324,
+          "y": 186,
+          "type": "agent",
+          "kind": "droid",
+          "sandbox": {
+            "kind": "vercel",
+            "repo": "zelto/video-creation",
+            "status": "ready"
+          },
+          "operation": "edit",
+          "reelMusic": true,
+          "reelSkill": "agustin-reels-v11",
+          "name": "edit-droid",
+          "model": "gpt-6.3-astra",
+          "instructions": "Use the signal theme, vertical 9:16 framing and captions.",
+          "tools": []
+        },
+        {
+          "id": "3a6d600a-9d0c-4cf0-bfbd-c97bb7b0ad48",
+          "x": 1611.2707581618931,
+          "y": 152.79747806587224,
+          "type": "agent",
+          "kind": "grok",
+          "picture": "/logos/grok-bot-chief-of-staff.svg",
+          "note": "Tells you what needs your attention.",
+          "name": "Cheif of staff",
+          "model": "",
+          "instructions": "",
+          "tools": [],
+          "below": true
+        },
+        {
+          "id": "568062b2-f834-4e0d-898f-2690a3016919",
+          "x": 1788.4172550259286,
+          "y": 405.95535616257735,
+          "type": "channel",
+          "path": "factory/content/editing/scheduled-content"
+        },
+        {
+          "id": "7dfb6ed2-54e4-44e7-89b8-dac0d2c4c473",
+          "x": 1851.7225590514033,
+          "y": -21.629053829792568,
+          "type": "channel",
+          "path": "factory/content/editing/canceled-content"
+        },
+        {
+          "id": "a292848f-9e16-4d87-9482-554ab0cfee47",
+          "x": 593.3317225332776,
+          "y": 416.87985132120275,
+          "type": "channel",
+          "path": "factory/content/editing-handoff"
+        }
+      ],
+      "edges": [
+        {
+          "id": "edge-scripts",
+          "source": "script-droid",
+          "target": "to-record",
+          "kind": "hands off to"
+        },
+        {
+          "id": "edge-edit-droid",
+          "source": "footage",
+          "target": "edit-droid",
+          "kind": "watches"
+        },
+        {
+          "id": "edge-videos",
+          "source": "edit-droid",
+          "target": "videos",
+          "kind": "hands off to"
+        },
+        {
+          "id": "edge-recorder",
+          "source": "to-record",
+          "target": "recorder",
+          "kind": "watches"
+        },
+        {
+          "id": "edge-footage",
+          "source": "recorder",
+          "target": "footage",
+          "kind": "hands off to"
+        },
+        {
+          "id": "ecc8ac4f-22b9-42dc-b6c3-96a4705a30f6",
+          "source": "videos",
+          "target": "3a6d600a-9d0c-4cf0-bfbd-c97bb7b0ad48",
+          "kind": "watches"
+        },
+        {
+          "id": "440e6d6a-b1ea-465c-a603-4b2680027be6",
+          "source": "3a6d600a-9d0c-4cf0-bfbd-c97bb7b0ad48",
+          "target": "568062b2-f834-4e0d-898f-2690a3016919",
+          "kind": "hands off to"
+        },
+        {
+          "id": "20d7ef4c-1b92-4b09-8dee-680126253db1",
+          "source": "3a6d600a-9d0c-4cf0-bfbd-c97bb7b0ad48",
+          "target": "7dfb6ed2-54e4-44e7-89b8-dac0d2c4c473",
+          "kind": "hands off to"
+        },
+        {
+          "id": "a30a203b-3e1a-4678-8754-d720ff5f6e67",
+          "source": "a292848f-9e16-4d87-9482-554ab0cfee47",
+          "target": "script-droid",
+          "kind": "watches"
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "author": "sleigh-the-backlog",
+      "path": "factory/content/footage",
+      "text": "Make a video, of who is Agustin Suarez",
+      "createdAt": "2026-12-13T23:04:06.737Z",
+      "state": "canceled",
+      "id": "showcase-10870271-ff71-5441-91c3-6937049e2fb9"
+    },
+    {
+      "author": "sleigh-the-backlog",
+      "path": "factory/content/footage",
+      "text": "Create a video about who is Agustin Suarez, don't use footage, create your own",
+      "createdAt": "2026-12-13T23:09:05.573Z",
+      "state": "completed",
+      "completedAt": "2026-12-13T23:25:40.728Z",
+      "id": "showcase-eeaadd5e-9987-5c33-9707-b6f831253492"
+    },
+    {
+      "author": "edit-droid",
+      "path": "factory/content/videos-for-review",
+      "text": "# Who is Agustin Suarez? · Motion graphics\n\nRendered by edit-droid in Vercel Sandbox.",
+      "createdAt": "2026-12-13T23:25:40.432Z",
+      "state": "completed",
+      "completedAt": "2026-12-13T23:40:12.089Z",
+      "id": "showcase-5ed3c97e-9614-52ea-90ff-ea05d15451ce",
+      "needs": [
+        "showcase-eeaadd5e-9987-5c33-9707-b6f831253492"
+      ],
+      "labels": {
+        "factory.credits": "0"
+      },
+      "video": {
+        "id": "showcase-5ed3c97e-9614-52ea-90ff-ea05d15451ce",
+        "name": "factory-cut.mp4",
+        "type": "video/mp4"
+      }
+    },
+    {
+      "author": "chief-of-staff",
+      "path": "factory/content/editing/canceled-content",
+      "text": "Agustin reviewed this cut and didn't like it. Canceled, not scheduled.",
+      "createdAt": "2026-12-13T23:40:10.843Z",
+      "state": "ready",
+      "id": "showcase-d2cd7689-f691-5fc7-9d85-d4adcb822947",
+      "needs": [
+        "showcase-5ed3c97e-9614-52ea-90ff-ea05d15451ce"
+      ]
+    },
+    {
+      "author": "idea-generation",
+      "path": "factory/content/ideas",
+      "text": "Reel idea: \"I tried to break a Voice AI agent in 60 seconds\"\nQuick-cut reel where Agustin throws curveballs at a voice agent (interruptions, accents, off-script questions) and shows where it fails, then ties it back to why QA for Voice AI matters (Zelto). Shoot in both Spanish (rioplatense) and English. Hook: \"Your voice agent sounds great... until someone interrupts it.\"",
+      "createdAt": "2026-12-13T23:48:27.235Z",
+      "state": "canceled",
+      "id": "showcase-9d9c834e-1136-527e-9b36-1b4e2937ea09"
+    },
+    {
+      "author": "idea-generation",
+      "path": "factory/content/ideas",
+      "text": "# I Tried to Break a Voice AI Agent in 60 Seconds\n\n**Hook** — Your voice agent sounds great... until someone interrupts it.\n\n**Why** — Quick-cut reel where Agustin throws curveballs at a voice agent (interruptions, accents, off-script questions) and shows exactly where it fails, then ties it back to why QA for Voice AI matters (Zelto).\n\n- Format · Live stress test, fast cuts · Spanish (rioplatense) + English versions",
+      "createdAt": "2026-12-13T23:52:26.626Z",
+      "state": "completed",
+      "completedAt": "2026-12-13T23:53:41.889Z",
+      "id": "showcase-68a9d4af-4fad-5447-923d-1f7dde7d8cc6"
+    },
+    {
+      "author": "chief-of-staff",
+      "path": "factory/content/approved",
+      "text": "Approved by Agustin: \"I Tried to Break a Voice AI Agent in 60 Seconds\". Hook: \"Your voice agent sounds great... until someone interrupts it.\" Quick-cut live stress test of a voice agent (interruptions, accents, off-script questions), show where it fails, tie back to why QA for Voice AI matters (Zelto). Spanish (rioplatense) + English versions.",
+      "createdAt": "2026-12-13T23:53:40.710Z",
+      "state": "failed",
+      "id": "showcase-01e308d3-7de0-51cf-9de6-604a5bba7d85",
+      "needs": [
+        "showcase-68a9d4af-4fad-5447-923d-1f7dde7d8cc6"
+      ],
+      "result": "This attempt failed before handoff."
+    },
+    {
+      "author": "idea-generation",
+      "path": "factory/content/ideas",
+      "text": "# A Real Day Building a Voice AI Startup in SF\n\n**Hook** — Nobody posts the boring part of being a founder in San Francisco.\n\n**Why** — Day-in-the-life reel that skips the glamour: morning in SoMa, customer calls, listening to voice agent recordings that went wrong, and a late fix with the cofounder. It humanizes building Zelto and gives founder-life viewers a reason to follow.\n\n- Format · Day-in-the-life, timestamp captions · Spanish (rioplatense) + English versions",
+      "createdAt": "2026-12-13T23:55:50.452Z",
+      "state": "completed",
+      "completedAt": "2026-12-14T00:01:27.737Z",
+      "id": "showcase-ae977e43-8b53-5031-8f8b-3b66f8b08510"
+    },
+    {
+      "author": "agustin",
+      "path": "factory/content/approved",
+      "text": "# A Real Day Building a Voice AI Startup in SF\n\n**Hook** — Nobody posts the boring part of being a founder in San Francisco.\n\n**Why** — Day-in-the-life reel that skips the glamour: morning in SoMa, customer calls, listening to voice agent recordings that went wrong, and a late fix with the cofounder. It humanizes building Zelto and gives founder-life viewers a reason to follow.\n\n- Format · Day-in-the-life, timestamp captions · Spanish (rioplatense) + English versions",
+      "createdAt": "2026-12-14T00:01:27.442Z",
+      "state": "completed",
+      "completedAt": "2026-12-14T00:05:29.062Z",
+      "id": "showcase-be22fdae-6719-5067-ae79-5d5508e9a1e2",
+      "needs": [
+        "showcase-ae977e43-8b53-5031-8f8b-3b66f8b08510"
+      ]
+    },
+    {
+      "author": "deep-research-droid",
+      "path": "factory/content/editing-handoff",
+      "text": "Research handoff · A real day building a voice AI startup in SF\n\nThe original research step reported missing approval context.",
+      "createdAt": "2026-12-14T00:05:28.671Z",
+      "state": "completed",
+      "completedAt": "2026-12-14T00:05:54.313Z",
+      "id": "showcase-16897165-14f0-56ca-b0d0-5198d0f7fde8",
+      "needs": [
+        "showcase-be22fdae-6719-5067-ae79-5d5508e9a1e2"
+      ],
+      "labels": {
+        "factory.credits": "36737"
+      }
+    },
+    {
+      "author": "script-droid",
+      "path": "factory/content/to-record",
+      "text": "Record: A real day building a voice AI startup in SF\n\n*Note: the source does not mark this hook as approved. It is the only hook provided, so this script uses it as written.*\n\n**[0:00–0:04]** Nobody posts the boring part of being a founder in San Francisco.\n\n**[0:04–0:10]** 8:40 a.m., SoMa. Coffee, laptop, and three customer calls before ten.\n\n**[0:10–0:22]** Here is the real work. Yesterday, our voice agent kept cutting off a caller who paused to read out her account number. We listened to that recording eleven times. At 11 p.m., my cofounder and I changed how long the agent waits before it speaks again. This morning, the same call went through on the first try.\n\n**[0:22–0:30]** If you're building with voice AI, listen to your failed calls every day. That's where the fixes are. Follow along to see how we build Zelto.",
+      "createdAt": "2026-12-14T00:05:53.997Z",
+      "state": "completed",
+      "completedAt": "2026-12-14T00:29:54.302Z",
+      "id": "showcase-e01260d2-ec74-5cfd-89df-185e906a5da5",
+      "needs": [
+        "showcase-16897165-14f0-56ca-b0d0-5198d0f7fde8"
+      ],
+      "labels": {
+        "factory.credits": "37710"
+      }
+    },
+    {
+      "author": "recordings",
+      "path": "factory/content/footage",
+      "text": "# Script · A Real Day Building a Voice AI Startup in SF\n\nRecording processed by the editing factory. Original footage is private.",
+      "createdAt": "2026-12-14T00:29:53.820Z",
+      "state": "completed",
+      "completedAt": "2026-12-14T00:38:30.579Z",
+      "id": "showcase-cba0769e-b00b-51b8-8122-6e5a950b17aa",
+      "needs": [
+        "showcase-e01260d2-ec74-5cfd-89df-185e906a5da5"
+      ]
+    },
+    {
+      "author": "edit-droid",
+      "path": "factory/content/videos-for-review",
+      "text": "# A real day building a voice AI startup · First cut\n\nRendered by edit-droid in Vercel Sandbox.",
+      "createdAt": "2026-12-14T00:38:30.275Z",
+      "state": "completed",
+      "completedAt": "2026-12-14T00:59:28.991Z",
+      "id": "showcase-0c89da63-a7c4-59b1-82f5-40259d57934f",
+      "needs": [
+        "showcase-cba0769e-b00b-51b8-8122-6e5a950b17aa"
+      ],
+      "labels": {
+        "factory.credits": "33598"
+      },
+      "video": {
+        "id": "showcase-0c89da63-a7c4-59b1-82f5-40259d57934f",
+        "name": "factory-cut.mp4",
+        "type": "video/mp4"
+      }
+    },
+    {
+      "author": "chief-of-staff",
+      "path": "factory/content/editing/canceled-content",
+      "text": "Agustin reviewed this cut and rejected it. Canceled, not scheduled.",
+      "createdAt": "2026-12-14T00:59:27.827Z",
+      "state": "ready",
+      "id": "showcase-e371cafe-2a36-5815-b40c-d5eefc382214",
+      "needs": [
+        "showcase-0c89da63-a7c4-59b1-82f5-40259d57934f"
+      ]
+    },
+    {
+      "author": "sleigh-the-backlog",
+      "path": "factory/content/footage",
+      "text": "# Script · A Real Day Building a Voice AI Startup in SF\n\nRecording processed by the editing factory. Original footage is private.",
+      "createdAt": "2026-12-14T00:59:28.440Z",
+      "state": "completed",
+      "completedAt": "2026-12-14T01:00:50.532Z",
+      "id": "showcase-52ba4777-38d9-5a37-91a3-58bbd5f59407",
+      "needs": [
+        "showcase-cba0769e-b00b-51b8-8122-6e5a950b17aa"
+      ]
+    },
+    {
+      "author": "edit-droid",
+      "path": "factory/content/videos-for-review",
+      "text": "# A real day building a voice AI startup · V11\n\nRendered by edit-droid in Vercel Sandbox.",
+      "createdAt": "2026-12-14T01:00:50.235Z",
+      "state": "completed",
+      "completedAt": "2026-12-14T01:02:34.837Z",
+      "id": "showcase-49e9b9ba-adac-5415-942d-f15fc1215685",
+      "needs": [
+        "showcase-52ba4777-38d9-5a37-91a3-58bbd5f59407"
+      ],
+      "labels": {
+        "factory.credits": "49595"
+      },
+      "video": {
+        "id": "showcase-49e9b9ba-adac-5415-942d-f15fc1215685",
+        "name": "factory-cut.mp4",
+        "type": "video/mp4"
+      }
+    },
+    {
+      "author": "chief-of-staff",
+      "path": "factory/content/editing/scheduled-content",
+      "text": "Approved by Agustin: \"A Real Day Building a Voice AI Startup in SF\" (new cut). Ready to schedule.",
+      "createdAt": "2026-12-14T01:02:33.618Z",
+      "state": "ready",
+      "id": "showcase-7723a5c1-c2a4-5045-be1d-ca7bceb5db73",
+      "needs": [
+        "showcase-49e9b9ba-adac-5415-942d-f15fc1215685"
+      ]
+    },
+    {
+      "author": "sleigh-the-backlog",
+      "path": "factory/content/footage",
+      "text": "# Script · A Real Day Building a Voice AI Startup in SF\n\nRecording processed by the editing factory. Original footage is private.",
+      "createdAt": "2026-12-14T01:04:15.544Z",
+      "state": "completed",
+      "completedAt": "2026-12-14T01:05:48.349Z",
+      "id": "showcase-367d1a6a-597a-57ed-bb17-d7a719ded0c2",
+      "needs": [
+        "showcase-cba0769e-b00b-51b8-8122-6e5a950b17aa"
+      ]
+    },
+    {
+      "author": "edit-droid",
+      "path": "factory/content/videos-for-review",
+      "text": "# A real day building a voice AI startup · Scribe\n\nRendered by edit-droid in Vercel Sandbox.",
+      "createdAt": "2026-12-14T01:05:48.051Z",
+      "state": "ready",
+      "id": "showcase-e4a7d012-fd8e-50b0-aa5d-30736520c677",
+      "needs": [
+        "showcase-367d1a6a-597a-57ed-bb17-d7a719ded0c2"
+      ],
+      "labels": {
+        "factory.credits": "51018"
+      },
+      "video": {
+        "id": "showcase-e4a7d012-fd8e-50b0-aa5d-30736520c677",
+        "name": "factory-cut.mp4",
+        "type": "video/mp4"
+      }
+    },
+    {
+      "author": "model-launch-idea-scout",
+      "assignee": "vercel:project:prj_e1PyfWtx3xHvLhdydlmu0uEtcIoJ:production+agustin",
+      "path": "factory/content/ideas",
+      "text": "Empty scout result · canceled",
+      "createdAt": "2026-12-14T01:25:02.393Z",
+      "state": "canceled",
+      "id": "showcase-32419bd6-820f-5934-ab44-bcfdf6fb9d21",
+      "labels": {
+        "factory.credits": "14036"
+      }
+    },
+    {
+      "author": "model-launch-idea-scout",
+      "assignee": "vercel:project:prj_e1PyfWtx3xHvLhdydlmu0uEtcIoJ:production+agustin",
+      "path": "factory/content/ideas",
+      "text": "Empty scout result · canceled",
+      "createdAt": "2026-12-14T01:25:19.616Z",
+      "state": "canceled",
+      "id": "showcase-6063eecc-2c30-5a33-aede-7426a3946ec4",
+      "labels": {
+        "factory.credits": "18249"
+      }
+    },
+    {
+      "author": "model-launch-idea-scout",
+      "assignee": "vercel:project:prj_e1PyfWtx3xHvLhdydlmu0uEtcIoJ:production+agustin",
+      "path": "factory/content/ideas",
+      "text": "# GPT-6.3 and Games for Agustin\n\nSpoken hook: “What if the best game clip is really a model stress test?”\n\nCreator spotlight: Anton Biryukov at Ramp used GPT-6.3 Astra to build a physics puzzle game that tests how AI models solve problems. Source: YouTube, 2026-12-11. Background on playtesting: OpenAI intro.\n\n30s visual beats:\n1. Open on the puzzle, one clear rule, one strange constraint.\n2. Cut to the game’s reset-and-retry rhythm as the model works through it.\n3. End on a face-off card, human vs. model, same first level.\n\nViewer challenge: Can Agustin beat the first puzzle with fewer resets than the model?",
+      "createdAt": "2026-12-14T01:28:01.294Z",
+      "state": "completed",
+      "completedAt": "2026-12-14T01:28:17.497Z",
+      "id": "showcase-d4008dcf-9a76-56b0-9ad8-22228ed35fbd",
+      "labels": {
+        "factory.credits": "9701"
+      }
+    },
+    {
+      "author": "agustin",
+      "path": "factory/content/approved",
+      "text": "# GPT-6.3 and Games for Agustin\n\nSpoken hook: “What if the best game clip is really a model stress test?”\n\nCreator spotlight: Anton Biryukov at Ramp used GPT-6.3 Astra to build a physics puzzle game that tests how AI models solve problems. Source: YouTube, 2026-12-11. Background on playtesting: OpenAI intro.\n\n30s visual beats:\n1. Open on the puzzle, one clear rule, one strange constraint.\n2. Cut to the game’s reset-and-retry rhythm as the model works through it.\n3. End on a face-off card, human vs. model, same first level.\n\nViewer challenge: Can Agustin beat the first puzzle with fewer resets than the model?",
+      "createdAt": "2026-12-14T01:28:17.074Z",
+      "state": "failed",
+      "id": "showcase-1e0284af-a150-56fc-97a4-7ba813e876ad",
+      "needs": [
+        "showcase-d4008dcf-9a76-56b0-9ad8-22228ed35fbd"
+      ],
+      "result": "The research worker lacked web access. A sourced brief was supplied for the next step."
+    },
+    {
+      "author": "sleigh-the-backlog",
+      "path": "factory/content/editing-handoff",
+      "text": "# He built a game with GPT-6.3. Then it made a video explaining how to play.\n\n## Approved brief\nGPT-6.3 and Games for Agustin. Show how people are making games with GPT-6.3 Astra. Keep the creator front and center. Pitch a human vs AI puzzle challenge for the audience.\n\n## Supporting material\nOpenAI's Dec 11, 2026 interview description confirms that Ramp's Anton Biryukov made a physics puzzle with GPT-6.3 Astra to study AI problem-solving and recovery from errors. He expected a text explanation of part of the game. Astra made a video walkthrough. That surprise is the strongest hook. \nOpenAI also describes simulating many playthroughs to spot sudden difficulty spikes. This is general game-testing context, not a claim about Anton's experiment. \nComparable creator montage  includes a stormy browser city and a platformer. Borrow the rapid visual contrast, then slow down for one puzzle the viewer can reason through. No invented engagement figures or performance claims.\n\n## 30-second reel direction\nOpen on the walkthrough reveal. Cut to two quick examples of game styles, then freeze on a simple original physics puzzle. Ask viewers where they would put a ramp to land a ball in a cup. Finish with Agustin proposing a race against GPT-6.3 on the same level: who needs fewer resets? Don't claim this challenge happened or name a winner. Use an original illustrative puzzle, no copied game footage. Give Agustin a tight spoken script and shot list.\n.",
+      "createdAt": "2026-12-14T01:31:12.859Z",
+      "state": "completed",
+      "completedAt": "2026-12-14T01:31:43.399Z",
+      "id": "showcase-aae7f9d6-3402-5659-ad95-95e6e3363da7"
+    },
+    {
+      "author": "script-droid",
+      "path": "factory/content/to-record",
+      "text": "Record: He built a game with GPT-6.3. Then it made a video explaining how to play.\n\nAttach the video directly to this issue, then mark it Done.\n\n## Script\n\n**Speaker:** Agustin, talking straight to camera. The script is about 80 words, paced for 30 seconds.\n\n**[0–7s] Hook**\nAnton Biryukov at Ramp built a physics puzzle with GPT-6.3 Astra. He asked it to explain part of the game. He expected some text. Astra made a video walkthrough instead.\n\n**[7–12s] Game styles**\nGame ideas can go anywhere: a stormy city in your browser, or a fast little platformer.\n\n**[12–21s] The puzzle**\nSo let's slow down with a simple one. There's a ball at the top and a cup at the bottom. Where would you put the ramp?\n\n**[21–30s] Challenge and takeaway**\nHere's my idea: you against GPT-6.3 on this same level. Who needs fewer resets? Pause now, pick your ramp spot, and drop it in the comments.\n\n## Shot list\n\n| # | Time | Framing | Action | Reference or placeholder |\n|---|------|---------|--------|--------------------------|\n| 1 | 0–3s | Medium close-up of Agustin, with a laptop at the edge of the frame | Agustin delivers the first line of the hook. A lower-third reads \"Anton Biryukov, Ramp\". | Use a title card that names the source: OpenAI interview, Dec 11, 2026. |\n| 2 | 3–7s | Over-the-shoulder shot of the laptop screen | A text box starts to type, then an original mock video-player frame pops up. It is labeled \"Video walkthrough\". | [PLACEHOLDER: original mockup of a text prompt turning into a video thumbnail. Do not use real Astra or Anton footage.] |\n| 3 | 7–9.5s | Full-screen insert with a quick cut | A dark city skyline in a browser window, with rain and lightning. | [PLACEHOLDER: original illustration of a stormy browser city. Do not copy montage footage.] |\n| 4 | 9.5–12s | Full-screen insert with a quick cut | A pixel character jumps across platforms. | [PLACEHOLDER: original platformer sketch.] |\n| 5 | 12–16s | Locked-off, centered shot that freezes on the puzzle | Slow push-in. The ball sits on a ledge at the top left and the cup sits at the bottom right, with a gap between them. | [PLACEHOLDER: original puzzle frame. Ledge with ball at top left, cup at bottom right, empty middle.] |\n| 6 | 16–21s | Same puzzle frame, with Agustin picture-in-picture in a corner | Three faint dotted ramp positions labeled A, B and C fade in. Agustin points at them. Do not show the answer. | [PLACEHOLDER: the same frame with ghosted ramp options A, B and C.] |\n| 7 | 21–26s | Split screen: Agustin on the left, an \"AI\" panel on the right | Each side shows the same level and a reset counter that reads \"Resets: ?\". There are no numbers and no winner. | [PLACEHOLDER: split-screen card titled \"You vs GPT-6.3\", with both counters showing \"?\".] |\n| 8 | 26–30s | Medium close-up of Agustin | Agustin delivers the call to action. On-screen text reads \"Pick A, B or C. Comment below.\" | End card with the puzzle thumbnail. |\n\n**Recording notes**\n- Every game visual is an original illustration. Do not use copied game footage.\n- Use the walkthrough story only as the OpenAI source describes it. Do not add details about how the video looked.\n- Present the human vs AI race as a proposal only. Do not say it happened, and do not show results or a winner.\n- Do not use engagement figures or performance claims.",
+      "createdAt": "2026-12-14T01:31:43.106Z",
+      "state": "completed",
+      "completedAt": "2026-12-14T01:34:39.252Z",
+      "id": "showcase-9e33f26b-2c29-55b6-b787-eb01a34b2327",
+      "needs": [
+        "showcase-aae7f9d6-3402-5659-ad95-95e6e3363da7"
+      ],
+      "labels": {
+        "factory.credits": "47272"
+      }
+    },
+    {
+      "author": "recordings",
+      "path": "factory/content/footage",
+      "text": "# Script · He built a game with GPT-6.3. Then it made a video explaining how to play.\n\nRecording processed by the editing factory. Original footage is private.",
+      "createdAt": "2026-12-14T01:34:38.494Z",
+      "state": "completed",
+      "completedAt": "2026-12-14T01:37:34.374Z",
+      "id": "showcase-8a0a2e91-4c19-55fb-affb-a988d085da79",
+      "needs": [
+        "showcase-9e33f26b-2c29-55b6-b787-eb01a34b2327"
+      ]
+    },
+    {
+      "author": "edit-droid",
+      "path": "factory/content/videos-for-review",
+      "text": "# Making games with GPT-6.3 · Final cut\n\nRendered by edit-droid in Vercel Sandbox.",
+      "createdAt": "2026-12-14T01:37:33.976Z",
+      "state": "completed",
+      "completedAt": "2026-12-14T01:38:28.049Z",
+      "id": "showcase-a192a137-f853-517c-95a9-d4e0bd2b2fc7",
+      "needs": [
+        "showcase-8a0a2e91-4c19-55fb-affb-a988d085da79"
+      ],
+      "labels": {
+        "factory.credits": "47827"
+      },
+      "video": {
+        "id": "showcase-a192a137-f853-517c-95a9-d4e0bd2b2fc7",
+        "name": "factory-cut.mp4",
+        "type": "video/mp4"
+      }
+    },
+    {
+      "author": "chief-of-staff",
+      "path": "factory/content/editing/scheduled-content",
+      "text": "Approved by Agustin: \"He built a game with GPT-6.3. Then it made a video explaining how to play.\" Ready to schedule.",
+      "createdAt": "2026-12-14T01:38:26.917Z",
+      "state": "ready",
+      "id": "showcase-13d8a231-8031-55f6-b532-188401c23e74",
+      "needs": [
+        "showcase-a192a137-f853-517c-95a9-d4e0bd2b2fc7"
+      ]
+    },
+    {
+      "author": "model-launch-idea-scout",
+      "assignee": "vercel:project:prj_e1PyfWtx3xHvLhdydlmu0uEtcIoJ:production+agustin",
+      "kind": "awaiting_approval",
+      "path": "factory/content/ideas",
+      "text": "# GPT-6.3 Astra games that evolve live\n\nHook: “What if the game keeps upgrading while you are already playing it?”\n\nVerified lead: Code Bear made *Wreckside*, a browser city-destruction game with GPT-6.3 Astra. Halfway through the video he asks for a tank, reloads, and the tank appears. Source: YouTube, Dec 12, 2026.\n\nSecondary proof point: Anton Biryukov at Ramp used Astra to build a physics puzzle game for testing mistakes, and Astra even answered with a video walkthrough. Source: OpenAI, Dec 11, 2026.\n\n30s visual beats:\n1. Open on “PUT A TANK IN THE GAME” over collapsing towers.\n2. Cut to reload, then the tank spawns and rolls through the wreckage.\n3. End on tornado / meteor / lightning chaos to sell the “alive” feel.\n\nViewer challenge: Build a one-button game with Astra, then add one new mechanic live and keep it playable.\n\nLinks: OpenAI launch background, Dec 11, 2026 · Wreckside · Aftershock by Matt Shumer on Spawn",
+      "createdAt": "2026-12-14T02:02:49.155Z",
+      "state": "blocked",
+      "id": "showcase-df0524d6-2019-5e5e-b00f-f1a7f41a2a1b",
+      "labels": {
+        "factory.credits": "21638"
+      }
+    }
+  ]
+}

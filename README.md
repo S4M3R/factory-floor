@@ -19,8 +19,9 @@ I built my first factory to solve a problem I kept having as a founder. I had id
 3. Open **#ideas**, choose **New task**, and type a story idea. Approve it and follow the handoff to **#approved**.
 4. Press **⌘K** or **Ctrl+K** and type `Add channel drafts`. Refresh the page to see the new queue in your tab.
 5. Choose **Watch the run** and step through the six stages of the actual project.
+6. Open **Videos** to play five cuts from earlier runs. Choose **Create video**, enter a short brief, then render your own vertical video. You can also draft with AI, edit each scene and add a local clip.
 
-The same editor powers both workspaces. Signed-out work stays in session storage in your tab. Use **Open live factory** to sign in as the owner for live Board data, voice commands, private recordings and paid cloud workers.
+The public canvas starts with a curated snapshot of the Idea and Editing factories. Edits stay in your tab. The browser renders the video locally and stores exports in IndexedDB. Download anything you want to keep. AI drafting sends the brief and agent instructions to OpenAI and shares a limit of 20 requests per UTC day across visitors. Use **Open live factory** to sign in as the owner for live Board data, voice commands, private recordings and paid cloud workers.
 
 ## One idea, one take, one finished reel
 
@@ -62,7 +63,12 @@ FACTORY_LOCAL=1 bun run dev
 
 Open [localhost:3000](http://localhost:3000). Run `bun run test` and `bun run lint` from `web/` to check your changes.
 
-For live execution, follow the [deployment guide](web/README.md). Bring your own credentials, sandbox, media and skill files. The public source excludes personal recordings and private Board attachments.
+For live execution, follow the [deployment guide](web/README.md). Bring your own credentials, sandbox, media and skill files. The public source excludes recordings and private Board attachments. To play the published cuts in a local checkout, run this from `web/` with Bun.
+
+```sh
+mkdir -p public/showcase
+bun -e 'import data from "./src/lib/showcase.json"; for (const {video} of data.tasks) if (video) { const path = "/showcase/"+video.id+".mp4"; const r = await fetch("https://sleigh-the-backlog.vercel.app"+path); if (!r.ok) throw Error(path); await Bun.write("public"+path, r); }'
+```
 
 ---
 

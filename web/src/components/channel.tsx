@@ -1,6 +1,6 @@
 import { guestActions, guestComments } from "@/lib/guest-tasks";
 import { VideoPlayer, WatchButton } from "./video-player";
-import { attachmentUrl, playable } from "@/lib/video";
+import { attachmentUrl, playable, showcaseUrl } from "@/lib/video";
 import { ClipDrop } from "./clip-drop";
 import { useEffect, useState, type ReactNode } from "react";
 import Markdown from "react-markdown";
@@ -51,6 +51,14 @@ export function QueueFace({
   openReview?: () => void;
 }) {
   const { quiet, metrics, rows, more } = queueFace(queue);
+  // Keep a finished reel playable even if newer work takes the preview slots.
+  if (playback && !compact && !rows.some(({ task }) => task.video)) {
+    const reel = queue.completed.find(
+      (t) => t.video && showcaseUrl(t.id, t.video.id),
+    );
+    if (reel)
+      rows.push({ task: reel, label: taskTitle(reel), fact: undefined });
+  }
   const failed = queue.counts.failed;
   const reviews = queue.active.filter(isApproval).length;
   return (
@@ -107,13 +115,16 @@ export function QueueFace({
           {rows.map(({ task, label, fact }) => (
             <div key={task.id} title={taskTitle(task)}>
               <i className={task.state} />
-              {playback && task.video && (
-                <WatchButton
-                  compact
-                  title={taskTitle(task)}
-                  src={attachmentUrl(task.id, task.video.id)}
-                />
-              )}
+              {playback &&
+                task.video &&
+                (!guestComments(task) ||
+                  showcaseUrl(task.id, task.video.id)) && (
+                  <WatchButton
+                    compact
+                    title={taskTitle(task)}
+                    src={attachmentUrl(task.id, task.video.id)}
+                  />
+                )}
               <span>{label}</span>
               {fact && <small title={fact}>{fact}</small>}
             </div>
@@ -346,6 +357,17 @@ function Card({
   );
   return (
     <div className="card-details">
+      {guest && t.video && showcaseUrl(t.id, t.video.id) && (
+        <Extras
+          entry={{
+            files: [t.video],
+            reactions: {},
+            text: t.text,
+            by: t.author ?? "",
+          }}
+          root={t.id}
+        />
+      )}
       {entries?.[0] && <Extras entry={entries[0]} root={t.id} />}
       {canWrite &&
         !guest &&
@@ -543,9 +565,15 @@ export function ChannelPanel({
   const [error, fail] = useState("");
   const [busy, setBusy] = useState(false);
   const tabs = [...states, "ping"].filter((state) => queue.counts[state] > 0);
+  const videos = queue.tasks.filter(
+    (t) => t.video && showcaseUrl(t.id, t.video.id),
+  );
+  if (videos.length && videos.length < queue.tasks.length) tabs.push("videos");
   const current = tabs.includes(filter) ? filter : "";
   const list = reviewOrder(
-    queue.tasks.filter((t) => !current || current === t.state),
+    current === "videos"
+      ? videos
+      : queue.tasks.filter((t) => !current || current === t.state),
     selected === task ? task : undefined,
   );
   const active =
@@ -628,7 +656,11 @@ export function ChannelPanel({
               }}
             >
               {state || "all"}{" "}
-              {state ? queue.counts[state] : queue.tasks.length}
+              {state === "videos"
+                ? videos.length
+                : state
+                  ? queue.counts[state]
+                  : queue.tasks.length}
             </button>
           ))}
         </nav>

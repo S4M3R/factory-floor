@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 
 // Hosted requests act as the project. Keep the editor private even on a public deployment.
 export function proxy(req: NextRequest) {
+  if (req.method === "POST" && req.nextUrl.pathname === "/api/visitor-script")
+    return NextResponse.next();
   if (req.nextUrl.pathname === "/api/schedule") return NextResponse.next();
   if (req.nextUrl.pathname === "/api/worker") return NextResponse.next();
   // Connect verifies the webhook. Board pulls wake events using project OIDC.

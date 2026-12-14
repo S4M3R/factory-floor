@@ -44,3 +44,4 @@ next-env.d.ts
 
 .eve/
 .factory-input/
+/public/showcase/*.mp4
